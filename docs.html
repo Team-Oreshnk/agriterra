@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgriTerra Pro | Parameter Guide</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'hi,te,ta,mr,kn,ml,gu,pa,bn,or,as,ur,ne,en',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+<body class="bg-black text-white">
+
+<!-- Header -->
+<nav class="fixed top-0 left-0 w-full p-6 z-50 bg-black/80 backdrop-blur border-b border-orange-500/20">
+    <div class="flex justify-between items-center max-w-7xl mx-auto">
+        <a href="index.html" class="flex items-center gap-2 hover:opacity-80 transition">
+            <svg class="w-6 h-6 text-orange-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z"/></svg>
+            <h1 class="text-2xl font-bold tracking-tighter uppercase">AgriTerra <span class="text-orange-500">Pro</span></h1>
+        </a>
+        <div class="flex items-center gap-6">
+            <a href="index.html" class="text-sm hover:text-orange-500 transition">← Back to Globe</a>
+            <div id="google_translate_element"></div>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<main class="pt-32 pb-20 px-6">
+    <div class="max-w-6xl mx-auto">
+        
+        <!-- Title Section -->
+        <div class="mb-16 glass-panel p-12 rounded-[2.5rem] border border-orange-500/20">
+            <h2 class="text-5xl font-bold mb-4 leading-tight">
+                Understanding Your <span class="text-orange-500">Field Data</span>
+            </h2>
+            <p class="text-zinc-300 text-lg max-w-3xl">
+                Each parameter below represents a critical measurement of your field's health and environmental conditions. Learn what each means, why it matters, and how to use it for better decisions.
+            </p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex gap-2 mb-8 overflow-x-auto pb-2 flex-wrap">
+            <button class="param-tab active px-4 py-2 rounded-full border border-orange-500/30 text-sm font-bold transition-all hover:border-orange-500" data-category="location">
+                📍 Location
+            </button>
+            <button class="param-tab px-4 py-2 rounded-full border border-orange-500/30 text-sm font-bold transition-all hover:border-orange-500" data-category="satellite">
+                🛰️ Satellite Data
+            </button>
+            <button class="param-tab px-4 py-2 rounded-full border border-orange-500/30 text-sm font-bold transition-all hover:border-orange-500" data-category="weather">
+                🌤️ Weather & Soil
+            </button>
+            <button class="param-tab px-4 py-2 rounded-full border border-orange-500/30 text-sm font-bold transition-all hover:border-orange-500" data-category="forecast">
+                📊 Forecasts
+            </button>
+            <button class="param-tab px-4 py-2 rounded-full border border-orange-500/30 text-sm font-bold transition-all hover:border-orange-500" data-category="risk">
+                ⚠️ Risk Assessment
+            </button>
+            <button class="param-tab px-4 py-2 rounded-full border border-orange-500/30 text-sm font-bold transition-all hover:border-orange-500" data-category="farmer">
+                👨‍🌾 Farmer Context
+            </button>
+        </div>
+
+        <!-- Parameters Grid -->
+        <div id="params-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Parameters will be inserted here by JavaScript -->
+        </div>
+
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-orange-500/20 mt-20 py-8 px-6">
+    <div class="max-w-6xl mx-auto text-center text-zinc-500 text-sm">
+        <p>AgriTerra Pro v4.2.0 | Precision Agriculture Intelligence</p>
+        <p class="mt-2">For detailed questions about your field, consult with local agricultural extension officers.</p>
+    </div>
+</footer>
+
+<script>
+// Parameters Database
+const parametersData = {
+    location: [
+        {
+            name: "Latitude",
+            icon: "🌍",
+            meaning: "North-South position on Earth (-90° to +90°)",
+            useful: "Determines regional climate patterns, crop varieties suitable for your zone, and seasonal weather timing",
+            threshold: "Between -90 and +90 degrees\nIndia: 8°N to 35°N",
+            example: "A farm at 28°N experiences different monsoon timing than one at 12°N",
+            color: "blue"
+        },
+        {
+            name: "Longitude",
+            icon: "🌏",
+            meaning: "East-West position on Earth (-180° to +180°)",
+            useful: "Identifies time zone, local weather systems, and regional agriculture patterns",
+            threshold: "Between -180 and +180 degrees\nIndia: 68°E to 97°E",
+            example: "A farm at 85°E receives different rainfall patterns than one at 72°E",
+            color: "cyan"
+        },
+        {
+            name: "Location Name",
+            icon: "📍",
+            meaning: "The identified place name from coordinates (city, district, or village)",
+            useful: "Helps you quickly identify your field location and provides context for local market and weather data",
+            threshold: "Any valid geographic location",
+            example: "'Jaipur, Rajasthan' or 'Indore, Madhya Pradesh'",
+            color: "green"
+        }
+    ],
+    satellite: [
+        {
+            name: "NDVI (Normalized Difference Vegetation Index)",
+            icon: "🌿",
+            meaning: "Measures how 'green' and healthy your crops are (0 to 1 scale). Compares red and near-infrared light reflection.",
+            useful: "Detects crop health, identifies stressed areas, plans fertilizer application, predicts yield potential early",
+            threshold: "> 0.7 = Excellent | 0.6-0.7 = Good | 0.4-0.6 = Moderate | 0.35-0.4 = Poor | < 0.35 = Critical (Emergency action needed)",
+            example: "NDVI drops from 0.65 to 0.45 → Indicate nutrient deficiency or water stress → Apply fertilizer or irrigation",
+            color: "green"
+        },
+        {
+            name: "EVI (Enhanced Vegetation Index)",
+            icon: "🌱",
+            meaning: "Similar to NDVI but more sensitive to dense vegetation. Better at detecting canopy (leaf) health.",
+            useful: "Monitors vegetation density, detects disease patterns, distinguishes crop from weeds, measures biomass accumulation",
+            threshold: "High EVI (> 0.5) = Dense healthy canopy | Low EVI (< 0.3) = Sparse or stressed vegetation",
+            example: "EVI helps identify disease spots in cotton field before they spread visibly",
+            color: "emerald"
+        }
+    ],
+    weather: [
+        {
+            name: "Soil Moisture",
+            icon: "💧",
+            meaning: "Percentage of water in the soil (0-100%). Shows how much water your soil is holding.",
+            useful: "MOST CRITICAL for irrigation decisions. Tells you exactly when to water and how much.",
+            threshold: "< 25% = EMERGENCY - Water immediately | 25-30% = DRY - Plan irrigation | 30-60% = OPTIMAL - No action needed | 60-75% = WET - Hold back water | > 75% = WATERLOGGED - Drainage needed",
+            example: "Moisture 22% → Irrigate 40mm | Moisture 45% → Wait for rain | Moisture 78% → Stop irrigation, check drainage",
+            color: "blue"
+        },
+        {
+            name: "Temperature",
+            icon: "🌡️",
+            meaning: "Current ground/air temperature in degrees Celsius",
+            useful: "Determines growth rate, pest activity, disease risk, fertilizer effectiveness, and crop maturity timing",
+            threshold: "< 5°C = Frost risk | 5-10°C = Slow growth | 10-35°C = Optimal | > 35°C = Heat stress",
+            example: "Below 10°C: Fertilizer won't be absorbed efficiently. Above 35°C: Water losses increase 40%",
+            color: "orange"
+        },
+        {
+            name: "Humidity",
+            icon: "💨",
+            meaning: "Percentage of moisture in the air (0-100%)",
+            useful: "Predicts disease outbreak risk, spray timing, water loss rate, and pest activity",
+            threshold: "< 30% = Low | 30-60% = Comfortable | 60-90% = Disease risk zone | > 90% = HIGH DISEASE RISK",
+            example: "At 85% humidity + 28°C, fungal diseases spread rapidly. Spray early morning when humidity drops below 60%.",
+            color: "purple"
+        },
+        {
+            name: "Wind Speed",
+            icon: "💨",
+            meaning: "Speed of air movement in km/h",
+            useful: "Critical for spray timing, irrigation efficiency, pollination, and crop damage assessment",
+            threshold: "< 5 km/h = Ideal for spraying | 5-20 km/h = Acceptable | > 20 km/h = DO NOT SPRAY (drift too high)",
+            example: "Wind > 20 km/h: Pesticide drifts away - wasted money. Spray only when wind < 5 km/h.",
+            color: "cyan"
+        }
+    ],
+    forecast: [
+        {
+            name: "7-Day Rainfall Forecast",
+            icon: "🌧️",
+            meaning: "Total rainfall expected in the next 7 days (in mm)",
+            useful: "Plan irrigation - avoid wasting water before rain. Schedule spraying before rain. Plan harvesting.",
+            threshold: "0-10mm = Continue normal irrigation | 10-25mm = Reduce irrigation by 25-50% | 25-100mm = Delay irrigation 2-3 days | > 100mm = Delay all operations 5-7 days",
+            example: "Forecast: 35mm rain in 3 days → Skip next irrigation → Save ₹500-1000 per acre. Forecast: 2mm rain → Continue normal schedule.",
+            color: "blue"
+        }
+    ],
+    risk: [
+        {
+            name: "Pest & Disease Risk Level",
+            icon: "🐛",
+            meaning: "Probability of pest/disease outbreak based on temperature, humidity, rainfall, and crop type",
+            useful: "Decide when to spray. When to increase monitoring. What diseases to watch for. Prevent crop loss.",
+            threshold: "LOW (Green): Risk < 30% → Normal monitoring\nMEDIUM (Yellow): Risk 30-70% → Increase monitoring daily\nHIGH (Red): Risk > 70% → Spray immediately if conditions worsen",
+            example: "Rice crop at 28°C, 75% humidity, rain forecast → Brown planthopper risk HIGH → Spray within 24 hours",
+            color: "red"
+        }
+    ],
+    farmer: [
+        {
+            name: "Farmer Type",
+            icon: "👨‍🌾",
+            meaning: "Your farm size category: Small (< 2 acres), Medium (2-10 acres), or Commercial (> 10 acres)",
+            useful: "Customizes recommendations for your scale. Small farms get budget-friendly advice. Commercial farms get efficiency-focused advice.",
+            threshold: "Small < 2 acres | Medium 2-10 acres | Commercial > 10 acres",
+            example: "Small farmer: 'Use cheaper alternatives' vs Commercial farmer: 'Invest in automation for ROI'",
+            color: "orange"
+        },
+        {
+            name: "Crop Type",
+            icon: "🌾",
+            meaning: "The main crop grown: Rice, Wheat, Cotton, Sugarcane, Pulses, Vegetables, or Fruits",
+            useful: "Applies crop-specific thresholds for pests, diseases, fertilizer needs, and watering schedules",
+            threshold: "Rice optimal moisture: 50-60% | Wheat: 40-50% | Cotton: 45-55%",
+            example: "Same 45% moisture = GOOD for cotton, but needs irrigation for rice",
+            color: "green"
+        }
+    ]
+};
+
+// Render parameters
+function renderParameters(category = 'location') {
+    const container = document.getElementById('params-container');
+    container.innerHTML = '';
+    
+    const params = parametersData[category] || [];
+    
+    params.forEach(param => {
+        const colorMap = {
+            blue: 'border-blue-500/30 bg-blue-500/5',
+            cyan: 'border-cyan-500/30 bg-cyan-500/5',
+            green: 'border-green-500/30 bg-green-500/5',
+            orange: 'border-orange-500/30 bg-orange-500/5',
+            purple: 'border-purple-500/30 bg-purple-500/5',
+            emerald: 'border-emerald-500/30 bg-emerald-500/5',
+            red: 'border-red-500/30 bg-red-500/5'
+        };
+        
+        const textColorMap = {
+            blue: 'text-blue-400',
+            cyan: 'text-cyan-400',
+            green: 'text-green-400',
+            orange: 'text-orange-400',
+            purple: 'text-purple-400',
+            emerald: 'text-emerald-400',
+            red: 'text-red-400'
+        };
+        
+        const html = `
+            <div class="border ${colorMap[param.color]} rounded-[2rem] p-8 transition-all hover:border-opacity-60">
+                <div class="flex items-start gap-4 mb-4">
+                    <span class="text-4xl">${param.icon}</span>
+                    <div>
+                        <h3 class="text-2xl font-bold">${param.name}</h3>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <!-- What it is -->
+                    <div class="bg-white/5 rounded-lg p-4 border border-white/10">
+                        <p class="text-[10px] font-bold tracking-widest text-zinc-400 uppercase mb-2">What It Means</p>
+                        <p class="text-sm text-zinc-300">${param.meaning}</p>
+                    </div>
+                    
+                    <!-- Why it matters -->
+                    <div class="bg-white/5 rounded-lg p-4 border border-white/10">
+                        <p class="text-[10px] font-bold tracking-widest text-zinc-400 uppercase mb-2">Why It Matters</p>
+                        <p class="text-sm text-zinc-300">${param.useful}</p>
+                    </div>
+                    
+                    <!-- Thresholds -->
+                    <div class="bg-white/5 rounded-lg p-4 border border-white/10">
+                        <p class="text-[10px] font-bold tracking-widest text-zinc-400 uppercase mb-2">📊 Important Thresholds</p>
+                        <p class="text-sm text-zinc-300 whitespace-pre-line">${param.threshold}</p>
+                    </div>
+                    
+                    <!-- Real Example -->
+                    <div class="bg-white/5 rounded-lg p-4 border border-white/10">
+                        <p class="text-[10px] font-bold tracking-widest text-zinc-400 uppercase mb-2">💡 Real Example</p>
+                        <p class="text-sm text-zinc-300">${param.example}</p>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        container.innerHTML += html;
+    });
+}
+
+// Tab switching
+document.querySelectorAll('.param-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.param-tab').forEach(t => {
+            t.classList.remove('active', 'border-orange-500', 'bg-orange-500/10');
+            t.classList.add('border-orange-500/30');
+        });
+        
+        tab.classList.add('active', 'border-orange-500', 'bg-orange-500/10');
+        const category = tab.getAttribute('data-category');
+        renderParameters(category);
+        
+        // Smooth scroll to top of parameters
+        document.getElementById('params-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+});
+
+// Initial render
+renderParameters('location');
+
+// Language selector (for future multi-language support)
+document.getElementById('language-selector').addEventListener('change', (e) => {
+    if (e.target.value !== 'en') {
+        alert('More languages coming soon! For now, English is available.');
+        e.target.value = 'en';
+    }
+});
+    
+</script>
+
+</body>
+</html>
