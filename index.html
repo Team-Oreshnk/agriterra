@@ -8,6 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="styles.css" />
 
     <script type="importmap">
       {
@@ -19,157 +20,7 @@
     </script>
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;500&family=Space+Grotesk:wght@300;500;700&display=swap');
 
-        :root {
-            --brand-orange: #ff8c00;
-            --bg-dark: #020202;
-        }
-
-        body {
-            background: var(--bg-dark);
-            color: #fff;
-            font-family: 'Space Grotesk', sans-serif;
-            margin: 0;
-            overflow-x: hidden;
-            scrollbar-width: thin;
-            scrollbar-color: var(--brand-orange) transparent;
-        }
-
-        .mono { font-family: 'JetBrains Mono', monospace; }
-
-        .glass-panel {
-            background: rgba(8, 8, 8, 0.95);
-            backdrop-filter: blur(25px);
-            border: 1px solid rgba(255, 140, 0, 0.2);
-        }
-
-        .loader-ring {
-            border: 2px solid rgba(255, 140, 0, 0.1);
-            border-top: 2px solid var(--brand-orange);
-            border-radius: 50%;
-            width: 60px;
-            height: 60px;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-        .sidebar-active { transform: translateX(0); opacity: 1; pointer-events: auto; }
-        .sidebar-inactive { transform: translateX(110%); opacity: 0; pointer-events: none; }
-        
-        .stat-card {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .stat-card:hover {
-            border-color: rgba(255, 140, 0, 0.4);
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        .pulse-orange {
-            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
-        @keyframes pulse-ring {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-
-        /* Vitality Gauge Styles */
-        .gauge-container {
-            position: relative;
-            width: 100px;
-            height: 50px;
-            overflow: hidden;
-        }
-        .gauge-bg {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            border: 8px solid rgba(255,255,255,0.05);
-            border-bottom-color: transparent;
-            border-left-color: transparent;
-            transform: rotate(-45deg);
-        }
-        .gauge-fill {
-            position: absolute;
-            top: 0;
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            border: 8px solid var(--brand-orange);
-            border-bottom-color: transparent;
-            border-left-color: transparent;
-            transform: rotate(-45deg);
-            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        input::placeholder { color: rgba(255,255,255,0.3); }
-        
-        /* Smooth Scrolling */
-        html { scroll-behavior: smooth; }
-        
-        /* Parallax Globe Canvas */
-        #globe-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            z-index: 1;
-            pointer-events: auto;
-        }
-
-        .content-section {
-            position: relative;
-            z-index: 10;
-            pointer-events: none;
-        }
-
-        .scroll-trigger-area {
-            pointer-events: auto;
-        }
-
-        .feature-reveal {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-
-        #loading-screen, #search-overlay {
-            position: fixed;
-            inset: 0;
-            background: #000;
-            z-index: 100;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.8s ease-out, visibility 0.8s;
-        }
-
-        #search-overlay {
-            background: rgba(0,0,0,0.85);
-            backdrop-filter: blur(10px);
-            z-index: 90;
-            display: none;
-            opacity: 0;
-        }
-
-        .scan-line {
-            position: absolute;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--brand-orange), transparent);
-            top: 0;
-            animation: scan-anim 2.5s ease-in-out infinite;
-        }
-
-        @keyframes scan-anim {
-            0% { top: 0; opacity: 0; }
-            50% { opacity: 1; }
-            100% { top: 100%; opacity: 0; }
-        }
     </style>
 </head>
 <body>
@@ -196,8 +47,9 @@
     <div class="scan-line"></div>
     <div class="relative flex flex-col items-center">
         <div class="w-24 h-24 rounded-full border border-orange-500/30 flex items-center justify-center mb-6">
-            <svg class="w-10 h-10 text-orange-500 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="animation-duration: 3s">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+            <svg class="w-10 h-10 text-orange-500 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="animation-duration: 1.5s">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
         </div>
         <h2 id="search-status-text" class="mono text-sm tracking-[0.5em] text-orange-500 uppercase mb-4">Targeting Location</h2>
@@ -217,21 +69,51 @@
             AgriTerra <span class="text-orange-500">Pro</span>
         </h1>
         <div class="flex gap-2 mt-4">
-            <input id="search-input" type="text" placeholder="Search City, Farm, or Coords..."
+            <input id="search-input" type="text" data-i18n-placeholder="searchPlaceholder" autocomplete="off"
                    class="bg-black/90 border border-orange-500/30 px-4 py-2 rounded-xl text-sm w-80 focus:outline-none focus:border-orange-500 transition-all text-white">
             <button id="search-btn"
                     class="bg-orange-600 hover:bg-orange-500 px-6 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 shadow-lg shadow-orange-900/20">
-                <span id="btn-text">SCAN FIELD</span>
+                <span id="btn-text" data-i18n="scanField">SCAN FIELD</span>
+            </button>
+            <button onclick="useCurrentLocation()"
+                    class="bg-white hover:bg-white px-6 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 shadow-lg shadow-blue-900/20">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" style="color: #000000"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0013 3.06V1h-2v2.06A8.994 8.994 0 003.06 11H1v2h2.06A8.994 8.994 0 0011 20.94V23h2v-2.06A8.994 8.994 0 0020.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+                <span data-i18n="currentLocation" style="color: #000000">My Location</span>
             </button>
         </div>
     </div>
 
     <div class="pointer-events-auto text-right flex flex-col items-end gap-2">
-        <div class="flex items-center gap-3 justify-end">
-            <span class="text-[9px] font-bold tracking-[0.2em] text-zinc-500 uppercase">System Frequency</span>
-            <span class="w-2 h-2 rounded-full bg-green-500 pulse-orange"></span>
-            <span class="text-[10px] font-bold text-green-500 uppercase">Orbit Active</span>
-        </div>
+        <a href="docs.html" class="text-xs font-bold text-orange-500 hover:text-orange-400 transition mb-2 tracking-widest uppercase">
+            Parameter Guide
+        </a>
+        <select id="language-selector" class="bg-black/90 border border-orange-500/30 px-3 py-1.5 rounded-lg text-xs mb-2 focus:outline-none focus:border-orange-500 transition-all text-white pointer-events-auto cursor-pointer">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="or">ଓଡ଼ିଆ (Odia)</option>
+            <option value="as">অসমীয়া (Assamese)</option>
+            <option value="ur">اردو (Urdu)</option>
+            <option value="sd">سنڌي (Sindhi)</option>
+            <option value="ne">नेपाली (Nepali)</option>
+            <option value="ks">کٲشُر (Kashmiri)</option>
+            <option value="sa">संस्कृतम् (Sanskrit)</option>
+            <option value="sat">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
+            <option value="mai">मैथिली (Maithili)</option>
+            <option value="doi">डोगरी (Dogri)</option>
+            <option value="brx">बड़ो (Bodo)</option>
+            <option value="mni">মৈতৈলোন্ (Manipuri)</option>
+            <option value="kok">कोंकणी (Konkani)</option>
+        </select>
+
+       
         <p id="system-time" class="mono text-[10px] text-zinc-500 mt-1"></p>
     </div>
 </nav>
@@ -241,22 +123,38 @@
     
     <div class="flex justify-between items-start mb-6">
         <div class="max-w-[65%]">
-            <h3 id="loc-name" class="text-2xl font-bold text-orange-500 leading-tight uppercase truncate">Field Selection</h3>
+            <h3 id="loc-name" class="text-2xl font-bold text-orange-500 leading-tight uppercase truncate" data-i18n="fieldSelection">Field Selection</h3>
             <p id="loc-coords" class="mono text-xs text-zinc-500 mt-1">--</p>
+            <div class="mt-3 space-y-2">
+                <select id="farmer-type" class="bg-black/50 border border-orange-500/30 px-2 py-1 rounded-lg text-[10px] text-white w-full">
+                    <option value="small">🌾 Small Farmer (< 2 acres)</option>
+                    <option value="medium">🚜 Medium Farmer (2-10 acres)</option>
+                    <option value="commercial">🏭 Commercial (> 10 acres)</option>
+                </select>
+                <select id="crop-type" class="bg-black/50 border border-orange-500/30 px-2 py-1 rounded-lg text-[10px] text-white w-full">
+                    <option value="rice">🌾 Rice/Paddy</option>
+                    <option value="wheat">🌾 Wheat</option>
+                    <option value="cotton">☁️ Cotton</option>
+                    <option value="sugarcane">🎋 Sugarcane</option>
+                    <option value="pulses">🫘 Pulses</option>
+                    <option value="vegetables">🥬 Vegetables</option>
+                    <option value="fruits">🍎 Fruits</option>
+                </select>
+            </div>
         </div>
         <div class="flex flex-col items-center">
             <div class="gauge-container">
                 <div class="gauge-bg"></div>
                 <div id="vitality-fill" class="gauge-fill" style="transform: rotate(-45deg)"></div>
             </div>
-            <span class="text-[10px] font-bold text-zinc-500 mt-1 uppercase">Field Vitality</span>
+            <span class="text-[10px] font-bold text-zinc-500 mt-1 uppercase" data-i18n="fieldVitality">Field Vitality</span>
         </div>
     </div>
 
     <div class="space-y-6">
         <section id="action-plan" class="bg-orange-500/10 p-5 rounded-3xl border border-orange-500/20">
             <div class="flex justify-between items-center mb-4">
-                <h4 class="text-[10px] font-bold tracking-widest text-orange-500 uppercase">Recommended Actions</h4>
+                <h4 class="text-[10px] font-bold tracking-widest text-orange-500 uppercase" data-i18n="recommendedActions">Recommended Actions</h4>
                 <div id="ai-loading" class="hidden"><div class="loader-ring !w-3 !h-3"></div></div>
             </div>
             <div class="grid grid-cols-1 gap-3">
@@ -265,8 +163,8 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
                     </div>
                     <div>
-                        <p class="text-[9px] font-bold text-zinc-500 uppercase mb-0.5">Hydration</p>
-                        <p id="action-water" class="text-xs text-zinc-300 leading-tight">Analyzing moisture gradients...</p>
+                        <p class="text-[9px] font-bold text-zinc-500 uppercase mb-0.5" data-i18n="hydration">Hydration</p>
+                        <p id="action-water" class="text-xs text-zinc-300 leading-tight" data-i18n="analyzingMoisture">Analyzing moisture gradients...</p>
                     </div>
                 </div>
                 <div class="flex gap-4 bg-white/5 p-3 rounded-2xl border border-white/5 transition-all hover:bg-white/10">
@@ -274,8 +172,8 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                     </div>
                     <div>
-                        <p class="text-[9px] font-bold text-zinc-500 uppercase mb-0.5">Nutrition</p>
-                        <p id="action-feed" class="text-xs text-zinc-300 leading-tight">Evaluating canopy health...</p>
+                        <p class="text-[9px] font-bold text-zinc-500 uppercase mb-0.5" data-i18n="nutrition">Nutrition</p>
+                        <p id="action-feed" class="text-xs text-zinc-300 leading-tight" data-i18n="evaluatingCanopy">Evaluating canopy health...</p>
                     </div>
                 </div>
                 <div class="flex gap-4 bg-white/5 p-3 rounded-2xl border border-white/5 transition-all hover:bg-white/10">
@@ -283,19 +181,19 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                     </div>
                     <div>
-                        <p class="text-[9px] font-bold text-zinc-500 uppercase mb-0.5">Risk Factor</p>
-                        <p id="action-risk" class="text-xs text-zinc-300 leading-tight">Checking atmospheric threats...</p>
+                        <p class="text-[9px] font-bold text-zinc-500 uppercase mb-0.5" data-i18n="riskFactor">Risk Factor</p>
+                        <p id="action-risk" class="text-xs text-zinc-300 leading-tight" data-i18n="checkingThreats">Checking atmospheric threats...</p>
                     </div>
                 </div>
             </div>
             <button onclick="speakInsight()" class="mt-4 w-full py-2 bg-orange-600/20 border border-orange-500/30 rounded-xl text-[9px] font-bold text-orange-500 uppercase hover:bg-orange-500 hover:text-white transition-all">
-                Speak Assessment
+                <span data-i18n="speakAssessment">Speak Assessment</span>
             </button>
         </section>
 
         <section>
             <h4 class="text-[10px] font-bold tracking-[0.3em] text-zinc-500 uppercase mb-4 flex items-center gap-2">
-                <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> Orbital Analytics
+                <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> <span data-i18n="orbitalAnalytics">Orbital Analytics</span>
             </h4>
             <div class="grid grid-cols-2 gap-3">
                 <div class="stat-card p-4 rounded-3xl">
@@ -314,7 +212,7 @@
 
         <section>
             <h4 class="text-[10px] font-bold tracking-[0.3em] text-zinc-500 uppercase mb-4 flex items-center gap-2">
-                <span class="w-1.5 h-1.5 bg-blue-500 rounded-full"></span> Ground Sensors
+                <span class="w-1.5 h-1.5 bg-blue-500 rounded-full"></span> <span data-i18n="groundSensors">Ground Sensors</span>
             </h4>
             <div class="grid grid-cols-2 gap-3">
                 <div class="stat-card p-4 rounded-3xl">
@@ -327,9 +225,58 @@
                 </div>
             </div>
         </section>
-        
+
+        <section>
+            <h4 class="text-[10px] font-bold tracking-[0.3em] text-zinc-500 uppercase mb-4 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-purple-500 rounded-full"></span> <span>Weather Forecast</span>
+            </h4>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="stat-card p-4 rounded-3xl">
+                    <p class="text-[10px] text-zinc-500 mb-0.5">7-Day Rainfall</p>
+                    <p id="stat-rainfall" class="text-2xl font-bold text-blue-300">--</p>
+                </div>
+                <div class="stat-card p-4 rounded-3xl">
+                    <p class="text-[10px] text-zinc-500 mb-0.5">Wind Speed</p>
+                    <p id="stat-wind" class="text-2xl font-bold text-cyan-400">--</p>
+                </div>
+            </div>
+            <div id="weather-alerts" class="mt-3 p-2 bg-yellow-500/10 rounded-lg border border-yellow-500/30 hidden">
+                <p class="text-[9px] text-yellow-400 font-bold"></p>
+            </div>
+        </section>
+
+        <section>
+            <h4 class="text-[10px] font-bold tracking-[0.3em] text-zinc-500 uppercase mb-4 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-red-500 rounded-full"></span> <span>Pest & Disease Risk</span>
+            </h4>
+            <div id="pest-risk-container" class="space-y-2">
+                <div class="stat-card p-3 rounded-2xl">
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] text-zinc-400">Overall Risk</p>
+                        <span id="pest-risk-level" class="text-[10px] font-bold text-green-400">LOW</span>
+                    </div>
+                    <p id="pest-risk-detail" class="text-[9px] text-zinc-500 mt-1">Conditions favorable</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h4 class="text-[10px] font-bold tracking-[0.3em] text-zinc-500 uppercase mb-4 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span> <span>Market Intel</span>
+            </h4>
+            <div id="market-prices" class="space-y-2">
+                <div class="stat-card p-3 rounded-2xl">
+                    <p class="text-[10px] text-zinc-400 mb-1">Avg Market Price (Selected Crop)</p>
+                    <p id="market-price-value" class="text-xl font-bold text-amber-400">--</p>
+                    <p class="text-[8px] text-zinc-600 mt-1">Nearest Mandi/e-NAM</p>
+                </div>
+            </div>
+        </section>
+
+        <div id="external-links" class="mt-4 space-y-2 text-base"></div>
+
         <button onclick="hideSidebar()" class="w-full py-2 mt-4 text-[9px] tracking-widest text-zinc-500 uppercase hover:text-white transition-colors">
-            Dismiss Analysis
+            <span data-i18n="dismissAnalysis">Dismiss Analysis</span>
         </button>
     </div>
 </aside>
@@ -341,7 +288,7 @@
     <!-- Hero spacer -->
     <div class="h-screen w-full flex flex-col items-center justify-end pb-24 scroll-trigger-area pointer-events-none">
         <div class="flex flex-col items-center animate-bounce opacity-50">
-            <span class="mono text-[10px] uppercase tracking-[0.3em] mb-2">Scroll for Capabilities</span>
+            <span class="mono text-[10px] uppercase tracking-[0.3em] mb-2" data-i18n="scrollCapabilities">Scroll for Capabilities</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7-7-7m14-8l-7 7-7-7"></path></svg>
         </div>
     </div>
@@ -394,431 +341,6 @@
     </section>
 </main>
 
-<script type="module">
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-
-    // Register GSAP ScrollTrigger
-    gsap.registerPlugin(ScrollTrigger);
-
-    let scene, camera, renderer, controls, earth, marker, raycaster, mouse;
-    const EARTH_RADIUS = 2;
-    let currentData = { ndvi: 0, evi: 0, temp: 0, moisture: 0, wind: 0, humidity: 0, location: "" };
-    
-    const apiKey = "AIzaSyAR7nsDBTU-7uBekV4jMDJHNpIzbxroGi0"; 
-
-    const TEX_EARTH = "https://unpkg.com/three-globe@2.31.1/example/img/earth-blue-marble.jpg";
-    const TEX_BUMP = "https://unpkg.com/three-globe@2.31.1/example/img/earth-topology.png";
-    const TEX_SPEC = "https://unpkg.com/three-globe@2.31.1/example/img/earth-water.png";
-    const GIBS_WMTS = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/{layer}/default/{date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.png";
-
-    function init() {
-        const canvas = document.getElementById("globe-canvas");
-        if (!canvas) return;
-
-        scene = new THREE.Scene();
-        camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.set(0, 0, 8);
-
-        renderer = new THREE.WebGLRenderer({
-            canvas: canvas,
-            antialias: true,
-            alpha: true,
-            powerPreference: "high-performance"
-        });
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-        controls = new OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = true;
-        controls.dampingFactor = 0.05;
-        controls.minDistance = 2.3;
-        controls.maxDistance = 15;
-        controls.autoRotate = true;
-        controls.autoRotateSpeed = 0.4;
-        controls.enableZoom = false; 
-
-        const loadingBar = document.getElementById('loading-bar');
-        const loadingStatus = document.getElementById('loading-status');
-        const manager = new THREE.LoadingManager();
-
-        manager.onProgress = (url, itemsLoaded, itemsTotal) => {
-            const progress = (itemsLoaded / itemsTotal) * 100;
-            if(loadingBar) loadingBar.style.transform = `translateX(${progress - 100}%)`;
-            if(loadingStatus) loadingStatus.innerText = `LINKING: ${Math.round(progress)}%`;
-        };
-
-        manager.onLoad = () => {
-            setTimeout(() => {
-                const ls = document.getElementById('loading-screen');
-                ls.style.opacity = '0';
-                setTimeout(() => {
-                    ls.style.visibility = 'hidden';
-                    initScrollAnimations();
-                }, 800);
-            }, 500);
-        };
-
-        const loader = new THREE.TextureLoader(manager);
-        loader.setCrossOrigin('anonymous');
-
-        const earthMat = new THREE.MeshPhongMaterial({
-            color: 0x112244,
-            shininess: 12
-        });
-        
-        loader.load(TEX_EARTH, (tex) => { 
-            earthMat.map = tex; 
-            earthMat.color.set(0xffffff);
-            earthMat.needsUpdate = true; 
-        });
-        
-        loader.load(TEX_BUMP, (tex) => { 
-            earthMat.bumpMap = tex; 
-            earthMat.bumpScale = 0.05;
-            earthMat.needsUpdate = true; 
-        });
-
-        loader.load(TEX_SPEC, (tex) => { 
-            earthMat.specularMap = tex; 
-            earthMat.specular = new THREE.Color(0x333333);
-            earthMat.needsUpdate = true; 
-        });
-        
-        earth = new THREE.Mesh(new THREE.SphereGeometry(EARTH_RADIUS, 128, 128), earthMat);
-        scene.add(earth);
-
-        marker = new THREE.Mesh(
-            new THREE.SphereGeometry(0.025, 16, 16),
-            new THREE.MeshBasicMaterial({ color: 0xff8c00 })
-        );
-        marker.visible = false;
-        scene.add(marker);
-
-        scene.add(new THREE.AmbientLight(0xffffff, 0.8));
-        const sun = new THREE.DirectionalLight(0xffffff, 1.2);
-        sun.position.set(5, 3, 5);
-        scene.add(sun);
-
-        raycaster = new THREE.Raycaster();
-        mouse = new THREE.Vector2();
-
-        window.addEventListener("mousedown", (e) => { 
-            if(window.scrollY < 200 && e.target.id === 'globe-canvas') {
-                onGlobeClick(e); 
-            }
-        });
-        window.addEventListener("resize", onResize);
-        
-        const searchBtn = document.getElementById("search-btn");
-        if (searchBtn) searchBtn.onclick = searchLocation;
-
-        animate();
-    }
-
-    function initScrollAnimations() {
-        const reveals = document.querySelectorAll('.feature-reveal');
-        reveals.forEach(el => {
-            gsap.to(el, {
-                scrollTrigger: {
-                    trigger: el,
-                    start: "top 85%",
-                    toggleActions: "play none none reverse"
-                },
-                opacity: 1,
-                y: 0,
-                duration: 1.2,
-                ease: "power3.out"
-            });
-        });
-
-        gsap.to(camera.position, {
-            scrollTrigger: {
-                trigger: "body",
-                start: "top top",
-                end: "bottom bottom",
-                scrub: 1
-            },
-            y: -1.5,
-            z: 9
-        });
-    }
-
-    async function onGlobeClick(event) {
-        mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
-        mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
-        raycaster.setFromCamera(mouse, camera);
-        const intersects = raycaster.intersectObject(earth);
-        if (intersects.length > 0) {
-            const point = intersects[0].point;
-            const lat = 90 - (Math.acos(point.y / EARTH_RADIUS)) * 180 / Math.PI;
-            const lng = ((270 + (Math.atan2(point.x, point.z)) * 180 / Math.PI) % 360) - 180;
-            processLocation(lat, lng, point);
-        }
-    }
-
-    async function processLocation(lat, lng, point) {
-        controls.autoRotate = false;
-        marker.position.copy(point).multiplyScalar(1.01);
-        marker.visible = true;
-        const coordsEl = document.getElementById("loc-coords");
-        if (coordsEl) coordsEl.innerText = `${lat.toFixed(5)}°, ${lng.toFixed(5)}°`;
-        
-        showSidebar();
-        
-        const ndviLoad = document.getElementById("ndvi-loading");
-        const eviLoad = document.getElementById("evi-loading");
-        const ndviStat = document.getElementById("stat-ndvi");
-        const eviStat = document.getElementById("stat-evi");
-        const actionWater = document.getElementById('action-water');
-        const actionFeed = document.getElementById('action-feed');
-        const actionRisk = document.getElementById('action-risk');
-
-        ndviLoad?.classList.remove("hidden");
-        eviLoad?.classList.remove("hidden");
-        ndviStat?.classList.add("hidden");
-        eviStat?.classList.add("hidden");
-        if (actionWater) actionWater.innerText = "Scanning soil...";
-        if (actionFeed) actionFeed.innerText = "Reading canopy...";
-        if (actionRisk) actionRisk.innerText = "Checking weather...";
-
-        currentData = { lat, lng, ndvi: 0.2, evi: 0.15, moisture: 30 }; 
-
-        await Promise.all([
-            fetchReverseGeocode(lat, lng),
-            fetchWeatherAndSoil(lat, lng),
-            fetchRemoteSensing(lat, lng)
-        ]);
-
-        generateInsight();
-        updateVitalityUI();
-    }
-
-    function updateVitalityUI() {
-        const ndvi = parseFloat(currentData.ndvi) || 0;
-        const moisture = parseFloat(currentData.moisture) || 0;
-        const score = (ndvi * 100 * 0.6) + (moisture * 0.4);
-        const rotation = -45 + (score * 1.8);
-        const fill = document.getElementById('vitality-fill');
-        if (fill) {
-            fill.style.transform = `rotate(${rotation}deg)`;
-            if(score < 30) fill.style.borderColor = '#ef4444';
-            else if(score < 60) fill.style.borderColor = '#eab308';
-            else fill.style.borderColor = '#22c55e';
-        }
-    }
-
-    async function fetchReverseGeocode(lat, lng) {
-        try {
-            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=12`);
-            const data = await res.json();
-            const name = data.display_name.split(',')[0] || data.address.suburb || "Field Zone";
-            const nameEl = document.getElementById("loc-name");
-            if (nameEl) nameEl.innerText = name;
-            currentData.location = name;
-        } catch (e) {
-            const nameEl = document.getElementById("loc-name");
-            if (nameEl) nameEl.innerText = "Rural Field Area";
-            currentData.location = "Rural Field Area";
-        }
-    }
-
-    async function fetchWeatherAndSoil(lat, lng) {
-        try {
-            const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&hourly=soil_moisture_0_to_7cm&timezone=auto`);
-            const data = await res.json();
-            const cur = data.current;
-            const now = new Date();
-            const currentHourISO = now.toISOString().substring(0, 13) + ":00";
-            let hourIndex = data.hourly.time.findIndex(t => t.startsWith(currentHourISO));
-            if (hourIndex === -1) hourIndex = 0;
-            let moistureRaw = data.hourly.soil_moisture_0_to_7cm[hourIndex] || 0.3;
-            const moisture = (moistureRaw * 100).toFixed(1);
-
-            const tempEl = document.getElementById("stat-temp");
-            const soilEl = document.getElementById("stat-soil");
-
-            if (tempEl) tempEl.innerText = `${cur.temperature_2m.toFixed(1)}°C`;
-            if (soilEl) soilEl.innerText = `${moisture}%`;
-
-            Object.assign(currentData, {
-                temp: cur.temperature_2m,
-                humidity: cur.relative_humidity_2m,
-                wind: cur.wind_speed_10m,
-                moisture: moisture
-            });
-        } catch (e) {}
-    }
-
-    async function fetchRemoteSensing(lat, lng) {
-        const ndviStat = document.getElementById("stat-ndvi");
-        const eviStat = document.getElementById("stat-evi");
-        const ndviLoad = document.getElementById("ndvi-loading");
-        const eviLoad = document.getElementById("evi-loading");
-        const meta = document.getElementById("data-meta");
-
-        ndviLoad?.classList.remove("hidden");
-        eviLoad?.classList.remove("hidden");
-        ndviStat?.classList.add("hidden");
-        eviStat?.classList.add("hidden");
-
-        await new Promise(r => setTimeout(r, 1200));
-
-        const mockNdvi = (0.2 + Math.random() * 0.6).toFixed(3);
-        if(ndviStat) ndviStat.innerText = mockNdvi;
-        if(eviStat) eviStat.innerText = (mockNdvi * 0.85).toFixed(3);
-        if(meta) meta.innerText = "SENTINEL-2 • ACTIVE CLOUD PENETRATION";
-        currentData.ndvi = mockNdvi;
-        currentData.evi = (mockNdvi * 0.85).toFixed(3);
-
-        ndviLoad?.classList.add("hidden");
-        eviLoad?.classList.add("hidden");
-        ndviStat?.classList.remove("hidden");
-        eviStat?.classList.remove("hidden");
-    }
-
-    async function generateInsight() {
-        const loading = document.getElementById("ai-loading");
-        loading?.classList.remove("hidden");
-        
-        const systemPrompt = "Expert agronomist insights. STRICT format: [WATER], [FEED], [RISK]. One short sentence each.";
-        const userQuery = `Location: ${currentData.location}. NDVI: ${currentData.ndvi}. Temp: ${currentData.temp}°C. Moisture: ${currentData.moisture}%.`;
-
-        try {
-            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    contents: [{ parts: [{ text: userQuery }] }],
-                    systemInstruction: { parts: [{ text: systemPrompt }] }
-                })
-            });
-            const data = await response.json();
-            parseAndPopulateActions(data.candidates?.[0]?.content?.parts?.[0]?.text);
-        } catch (e) {
-            parseAndPopulateActions("[WATER] Monitor daily irrigation. [FEED] Soil nutrients stable. [RISK] No immediate pests detected.");
-        } finally {
-            loading?.classList.add("hidden");
-        }
-    }
-
-    function parseAndPopulateActions(text) {
-        const water = text.match(/\[WATER\](.*?)(?=\[|$)/i)?.[1]?.trim() || "Check moisture.";
-        const feed = text.match(/\[FEED\](.*?)(?=\[|$)/i)?.[1]?.trim() || "Check nutrients.";
-        const risk = text.match(/\[RISK\](.*?)(?=\[|$)/i)?.[1]?.trim() || "Clear weather.";
-
-        if(document.getElementById('action-water')) document.getElementById('action-water').innerText = water;
-        if(document.getElementById('action-feed')) document.getElementById('action-feed').innerText = feed;
-        if(document.getElementById('action-risk')) document.getElementById('action-risk').innerText = risk;
-        currentData.summary = `Assessment: ${water} ${feed} ${risk}`;
-    }
-
-    function speakText(text) {
-        if (!window.speechSynthesis) return;
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.rate = 1.05;
-        window.speechSynthesis.speak(utterance);
-    }
-
-    window.speakInsight = function() {
-        speakText(currentData.summary || "No assessment generated yet.");
-    }
-
-    function toggleSearchOverlay(show) {
-        const overlay = document.getElementById('search-overlay');
-        if (show) {
-            overlay.style.display = 'flex';
-            gsap.to(overlay, { opacity: 1, duration: 0.4 });
-        } else {
-            gsap.to(overlay, { 
-                opacity: 0, 
-                duration: 0.4, 
-                onComplete: () => overlay.style.display = 'none' 
-            });
-        }
-    }
-
-    async function searchLocation() {
-        const input = document.getElementById("search-input");
-        const btnText = document.getElementById("btn-text");
-        const statusText = document.getElementById("search-status-text");
-        const query = input?.value;
-        if (!query) return;
-
-        toggleSearchOverlay(true);
-        if (statusText) statusText.innerText = "Re-Linking Satellite";
-        
-        try {
-            const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=1`);
-            const data = await res.json();
-            if (data.length > 0) {
-                const lat = parseFloat(data[0].lat);
-                const lng = parseFloat(data[0].lon);
-                
-                document.getElementById('coord-lat').innerText = lat.toFixed(5) + "°";
-                document.getElementById('coord-lng').innerText = lng.toFixed(5) + "°";
-                
-                const phi = (90 - lat) * (Math.PI / 180);
-                const theta = (lng + 180) * (Math.PI / 180);
-                const x = -(EARTH_RADIUS * Math.sin(phi) * Math.cos(theta));
-                const y = EARTH_RADIUS * Math.cos(phi);
-                const z = EARTH_RADIUS * Math.sin(phi) * Math.sin(theta);
-                
-                if (statusText) statusText.innerText = "Calibrating Sensors";
-                
-                gsap.to(camera.position, { 
-                    x: x * 3.8, 
-                    y: y * 3.8, 
-                    z: z * 3.8, 
-                    duration: 1.5, 
-                    ease: "power2.inOut", 
-                    onUpdate: () => controls.update() 
-                });
-                
-                await processLocation(lat, lng, new THREE.Vector3(x, y, z));
-                setTimeout(() => toggleSearchOverlay(false), 800);
-            } else {
-                if (statusText) statusText.innerText = "Location Not Found";
-                setTimeout(() => toggleSearchOverlay(false), 2000);
-            }
-        } catch (e) {
-            toggleSearchOverlay(false);
-        }
-    }
-
-    function showSidebar() {
-        const sidebar = document.getElementById("analysis-sidebar");
-        if (sidebar) sidebar.classList.replace("sidebar-inactive", "sidebar-active");
-    }
-
-    window.hideSidebar = function() {
-        const sidebar = document.getElementById("analysis-sidebar");
-        if (sidebar) sidebar.classList.replace("sidebar-active", "sidebar-inactive");
-        if (marker) marker.visible = false;
-        if (controls) controls.autoRotate = true;
-    }
-
-    function animate() {
-        requestAnimationFrame(animate);
-        if (controls) controls.update();
-        if (renderer && scene && camera) renderer.render(scene, camera);
-    }
-
-    function onResize() {
-        if (camera && renderer) {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        }
-    }
-
-    setInterval(() => {
-        const timeEl = document.getElementById("system-time");
-        if (timeEl) timeEl.innerText = new Date().toLocaleString('en-US', { timeZone: 'UTC', hour12: false, weekday: 'short', hour: '2-digit', minute: '2-digit' }) + " UTC";
-    }, 1000);
-
-    init();
-</script>
+<script type="module" src="main.mjs"></script>
 </body>
 </html>
